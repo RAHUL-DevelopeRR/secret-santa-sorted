@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Least-privilege IAM user for developing Secret Santa Sorted. It can deploy the
+  Amplify Gen 2 backend sandbox and sign in to the CLI with aws login. It has no
+  access keys; the console password is set by the account owner, not in this template.
+
+Parameters:
+  UserName:
+    Type: String
+    Default: santa-dev
+
+Resources:
+  DevUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: !Ref UserName
+      ManagedPolicyArns:
+        # Deploy and update Amplify Gen 2 backends (amplify-* stacks, CDK deploy roles,
+        # /amplify/* secrets in SSM, amplify-* Lambda functions and logs).
+        - arn:aws:iam::aws:policy/service-role/AmplifyBackendDeployFullAccess
+        # Lets this user get short-term CLI credentials with `aws login`.
+        - arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess
+        # Lets this user change their own console password.
+        - arn:aws:iam::aws:policy/IAMUserChangePassword
+      Tags:
+        - Key: project
+          Value: secret-santa-sorted
+
+Outputs:
+  UserArn:
+    Value: !GetAtt DevUser.Arn
+  ConsoleSignInUrl:
+    Value: !Sub https://${AWS::AccountId}.signin.aws.amazon.com/console
