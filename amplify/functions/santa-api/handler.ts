@@ -7,7 +7,6 @@
  *  - wishlists are only returned to the person who drew that wishlist's owner;
  *  - logs record the operation and outcome, never who drew whom.
  */
-import type { AppSyncResolverEvent } from 'aws-lambda';
 import { randomInt } from 'node:crypto';
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
@@ -45,9 +44,20 @@ function fail(message: string): never {
   throw new UserError(message);
 }
 
-export const handler = async (event: AppSyncResolverEvent<Args>) => {
-  const op = event.info.fieldName;
-  const sub = (event.identity as { sub?: string } | null)?.sub;
+/**
+ * The payload Amplify Gen 2's resolver sends to a function handler. Unlike a plain AppSync
+ * Lambda resolver there is no `info` object: `typeName` and `fieldName` sit at the top level.
+ */
+type AmplifyFunctionEvent = {
+  typeName?: string;
+  fieldName?: string;
+  arguments?: Args | null;
+  identity?: { sub?: string } | null;
+};
+
+export const handler = async (event: AmplifyFunctionEvent) => {
+  const op = event.fieldName ?? '';
+  const sub = event.identity?.sub;
   try {
     if (!sub) fail('Please sign in again.');
     const result = await route(op, event.arguments ?? {}, sub);
