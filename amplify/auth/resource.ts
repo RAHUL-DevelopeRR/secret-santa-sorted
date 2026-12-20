@@ -1,7 +1,7 @@
 import { defineAuth, secret } from '@aws-amplify/backend';
 
 /**
- * Sign-in: Google only, through a Cognito user pool.
+ * Sign-in: Google or email and password, through a Cognito user pool.
  * The Google client ID and secret are Amplify secrets (never in code):
  *   npx ampx sandbox secret set GOOGLE_CLIENT_ID
  *   npx ampx sandbox secret set GOOGLE_CLIENT_SECRET
