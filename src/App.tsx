@@ -1,7 +1,18 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { fetchUserAttributes, getCurrentUser, signInWithRedirect, signOut } from 'aws-amplify/auth';
+import {
+  autoSignIn,
+  confirmSignUp,
+  fetchUserAttributes,
+  getCurrentUser,
+  resendSignUpCode,
+  signIn,
+  signInWithRedirect,
+  signOut,
+  signUp,
+} from 'aws-amplify/auth';
 import { Hub } from 'aws-amplify/utils';
 import { api, type GroupDetail, type GroupSummary, type Recipient } from './api';
+import { FeatureIcon, Garland, GiftGlyph, LogoMark, Snowfall, Wordmark } from './decor';
 
 type User = { name: string; email: string };
 type Route = { page: 'home' } | { page: 'group'; groupId: string } | { page: 'join'; code: string };
@@ -66,6 +77,10 @@ export default function App() {
             if (route.page === 'join') sessionStorage.setItem(PENDING_JOIN, route.code);
             void signInWithRedirect({ provider: 'Google' });
           }}
+          onEmailStart={() => {
+            if (route.page === 'join') sessionStorage.setItem(PENDING_JOIN, route.code);
+          }}
+          onEmailSignedIn={() => void loadUser()}
         />
       </Shell>
     );
@@ -85,9 +100,11 @@ export default function App() {
 function Shell({ children, user, onSignOut }: { children: ReactNode; user?: User; onSignOut?: () => void }) {
   return (
     <div className="shell">
+      <Snowfall />
       <header className="topbar">
-        <a className="brand" href="#/">
-          <span aria-hidden="true">🎁</span> Secret Santa, Sorted
+        <a className="brand" href="#/" aria-label="Secret Santa, Sorted: home">
+          <LogoMark size={42} />
+          <Wordmark />
         </a>
         {user && (
           <div className="who">
@@ -97,30 +114,227 @@ function Shell({ children, user, onSignOut }: { children: ReactNode; user?: User
         )}
       </header>
       <main className="content">{children}</main>
-      <footer className="footer muted">Built on AWS Amplify, Cognito, AppSync, Lambda and DynamoDB · Winter Hacks 2026</footer>
+      <footer className="footer">
+        <span className="footer-rule" aria-hidden="true">✦</span>
+        Built on AWS Amplify, Cognito, AppSync, Lambda and DynamoDB · Winter Hacks 2026
+      </footer>
     </div>
   );
 }
 
-function Landing({ onSignIn, error, joinCode }: { onSignIn: () => void; error: string; joinCode: string | null }) {
+function Landing({
+  onSignIn,
+  onEmailStart,
+  onEmailSignedIn,
+  error,
+  joinCode,
+}: {
+  onSignIn: () => void;
+  onEmailStart: () => void;
+  onEmailSignedIn: () => void;
+  error: string;
+  joinCode: string | null;
+}) {
   return (
     <section className="hero">
-      <h1>Secret Santa for friends in different cities</h1>
+      <Garland />
+      <p className="eyebrow">A gift exchange for faraway friends</p>
+      <h1>
+        Secret Santa for friends in <em>different cities</em>
+      </h1>
       <p className="lead">
         Set a budget, share a private wishlist, and let the draw pick. Nobody sees who got whom, not even the
         organiser. Someone drops out? Only their Santa's draw changes.
       </p>
-      {joinCode && <p className="note">You've been invited to a gift exchange (code <b>{joinCode}</b>). Sign in to join.</p>}
-      <button className="google" onClick={onSignIn}>
-        <GoogleMark /> Continue with Google
-      </button>
-      {error && <p className="error">{error}</p>}
+      {joinCode && (
+        <p className="note invite-note">
+          You've been invited to a gift exchange, code <b>{joinCode}</b>. Sign in to join.
+        </p>
+      )}
+      <div className="signin-panel">
+        <button className="google" onClick={onSignIn}>
+          <GoogleMark /> Continue with Google
+        </button>
+        {error && <p className="error">{error}</p>}
+        <p className="divider">or use your email</p>
+        <EmailAuth onStart={onEmailStart} onSignedIn={onEmailSignedIn} />
+      </div>
       <ul className="features">
-        <li><b>Fair draw.</b> Nobody draws themselves or the person they're paired with.</li>
-        <li><b>Private wishlists.</b> Only your Santa can read yours.</li>
-        <li><b>Late changes, handled.</b> Dropouts and late joiners change one or two draws, not everyone's.</li>
+        <li>
+          <FeatureIcon name="draw" />
+          <h3>A fair draw</h3>
+          <p>Nobody draws themselves, and pairs you choose never draw each other.</p>
+        </li>
+        <li>
+          <FeatureIcon name="wishlist" />
+          <h3>Sealed wishlists</h3>
+          <p>Only your Santa can open yours. The organiser can't peek.</p>
+        </li>
+        <li>
+          <FeatureIcon name="changes" />
+          <h3>Late changes, handled</h3>
+          <p>A dropout or late joiner changes one or two draws, never everyone's.</p>
+        </li>
       </ul>
     </section>
+  );
+}
+
+type EmailMode = 'signIn' | 'signUp' | 'confirm';
+
+const PASSWORD_HINT = 'At least 8 characters, with upper and lower case, a number and a symbol.';
+
+function authMessage(err: unknown): string {
+  const name = err instanceof Error ? err.name : '';
+  if (name === 'NotAuthorizedException') return 'That email and password do not match.';
+  if (name === 'UserNotFoundException') return 'No account with that email yet. Create one below.';
+  if (name === 'UsernameExistsException') return 'That email already has an account. Sign in instead.';
+  if (name === 'CodeMismatchException') return 'That code is not right. Check the email and try again.';
+  if (name === 'ExpiredCodeException') return 'That code has expired. Send a new one.';
+  if (name === 'InvalidPasswordException') return PASSWORD_HINT;
+  if (name === 'LimitExceededException' || name === 'TooManyRequestsException') return 'Too many tries. Wait a minute and try again.';
+  return err instanceof Error && err.message ? err.message : 'Something went wrong. Please try again.';
+}
+
+function EmailAuth({ onStart, onSignedIn }: { onStart: () => void; onSignedIn: () => void }) {
+  const [mode, setMode] = useState<EmailMode>('signIn');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [note, setNote] = useState('');
+
+  const run = async (work: () => Promise<void>) => {
+    setBusy(true);
+    setError('');
+    setNote('');
+    try {
+      await work();
+    } catch (err) {
+      setError(authMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const toConfirm = () => {
+    setMode('confirm');
+    setNote(`We emailed a 6-digit code to ${email}. Check spam if it isn't there in a minute.`);
+  };
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const username = email.trim().toLowerCase();
+    void run(async () => {
+      onStart();
+      if (mode === 'signIn') {
+        const res = await signIn({ username, password });
+        if (res.nextStep.signInStep === 'CONFIRM_SIGN_UP') {
+          await resendSignUpCode({ username });
+          toConfirm();
+          return;
+        }
+        if (res.isSignedIn) onSignedIn();
+        return;
+      }
+      if (mode === 'signUp') {
+        const res = await signUp({ username, password, options: { userAttributes: { email: username }, autoSignIn: true } });
+        if (res.nextStep.signUpStep === 'CONFIRM_SIGN_UP') toConfirm();
+        else if (res.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
+          await autoSignIn();
+          onSignedIn();
+        }
+        return;
+      }
+      const res = await confirmSignUp({ username, confirmationCode: code.trim() });
+      if (res.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
+        await autoSignIn();
+        onSignedIn();
+      } else {
+        const signedIn = await signIn({ username, password });
+        if (signedIn.isSignedIn) onSignedIn();
+      }
+    });
+  };
+
+  const switchTo = (next: EmailMode) => {
+    setMode(next);
+    setError('');
+    setNote('');
+  };
+
+  return (
+    <form className="card form email-auth" onSubmit={submit}>
+      <h2 className="email-title">
+        {mode === 'signIn' ? 'Sign in with email' : mode === 'signUp' ? 'Create an account' : 'Confirm your email'}
+      </h2>
+      {mode !== 'confirm' && (
+        <>
+          <label>
+            Email
+            <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              autoComplete={mode === 'signUp' ? 'new-password' : 'current-password'}
+              required
+              minLength={8}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            {mode === 'signUp' && <span className="hint muted">{PASSWORD_HINT}</span>}
+          </label>
+        </>
+      )}
+      {mode === 'confirm' && (
+        <label>
+          Code from the email
+          <input
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            required
+            pattern="[0-9]{6}"
+            maxLength={6}
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+          />
+        </label>
+      )}
+      <button className="primary" type="submit" disabled={busy}>
+        {busy ? 'One moment…' : mode === 'signIn' ? 'Sign in' : mode === 'signUp' ? 'Create account' : 'Confirm and sign in'}
+      </button>
+      {note && <p className="note">{note}</p>}
+      {error && <p className="error">{error}</p>}
+      <p className="muted switch">
+        {mode === 'signIn' && (
+          <>New here? <button type="button" className="link" onClick={() => switchTo('signUp')}>Create an account</button></>
+        )}
+        {mode === 'signUp' && (
+          <>Have an account? <button type="button" className="link" onClick={() => switchTo('signIn')}>Sign in</button></>
+        )}
+        {mode === 'confirm' && (
+          <>
+            No code?{' '}
+            <button
+              type="button"
+              className="link"
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  await resendSignUpCode({ username: email.trim().toLowerCase() });
+                  setNote(`Sent a new code to ${email}.`);
+                })
+              }
+            >
+              Send it again
+            </button>
+          </>
+        )}
+      </p>
+    </form>
   );
 }
 
@@ -159,7 +373,9 @@ function Home({ user }: { user: User }) {
   return (
     <>
       <section className="card">
-        <h2>Your gift exchanges</h2>
+        <h2 className="titled">
+          <GiftGlyph /> Your gift exchanges
+        </h2>
         {groups === null && !error && <p className="muted">Loading…</p>}
         {groups?.length === 0 && <p className="muted">None yet. Start one below, or open an invite link from a friend.</p>}
         <ul className="group-list">
@@ -402,9 +618,31 @@ function RevealCard({ recipient, budget }: { recipient: Recipient; budget: numbe
   return (
     <section className="card reveal">
       {recipient.changedAt && <p className="note">Plans changed: someone left or joined, so you have a new person. Your old pick no longer applies.</p>}
-      <p className="muted">You are the Secret Santa for…</p>
-      <button className={`reveal-name ${shown ? 'shown' : ''}`} onClick={() => setShown(!shown)} aria-pressed={shown}>
-        {shown ? recipient.displayName : 'Tap to reveal'}
+      <p className="eyebrow dark">You are the Secret Santa for</p>
+      <button
+        className={`present ${shown ? 'opened' : ''}`}
+        onClick={() => setShown(!shown)}
+        aria-pressed={shown}
+        aria-label={shown ? `${recipient.displayName}. Tap to wrap it up again.` : 'Tap to unwrap your person'}
+      >
+        {shown ? (
+          <span className="tag">
+            <span className="tag-hole" aria-hidden="true" />
+            <span className="tag-to">To</span>
+            <span className="tag-name">{recipient.displayName}</span>
+            <span className="sparkles" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
+                <i key={i} style={{ ['--i' as string]: i }} />
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span className="box">
+            <span className="bow" aria-hidden="true" />
+            <span className="lid" aria-hidden="true" />
+            <span className="box-label">Tap to unwrap</span>
+          </span>
+        )}
       </button>
       {shown && (
         <div className="reveal-body">

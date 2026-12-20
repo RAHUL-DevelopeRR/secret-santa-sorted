@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
     "aws-amplify": "^6.22.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
