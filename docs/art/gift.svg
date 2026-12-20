@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -90 220 200" width="220" height="200" role="img" aria-label="A wrapped red present with a gold bow and a gift tag">
+  <defs>
+  <radialGradient id="g-coat" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#c9372f"/><stop offset=".6" stop-color="#a61e24"/><stop offset="1" stop-color="#6f1016"/></radialGradient>
+  <radialGradient id="g-face" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fbd8bd"/><stop offset="1" stop-color="#f5c7a4"/></radialGradient>
+  <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa3"/><stop offset=".55" stop-color="#d4ac55"/><stop offset="1" stop-color="#9c7426"/></linearGradient>
+  <linearGradient id="g-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a53"/><stop offset="1" stop-color="#174a31"/></linearGradient>
+  <linearGradient id="g-redbox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9372f"/><stop offset=".6" stop-color="#a61e24"/><stop offset="1" stop-color="#6f1016"/></linearGradient></defs>
+  
+  <g transform="translate(0 0) scale(1)">
+    <ellipse cx="0" cy="96" rx="86" ry="9" fill="#000" opacity=".25"/>
+    <rect x="-70" y="-6" width="140" height="100" rx="8" fill="url(#g-redbox)"/>
+    <rect x="-80" y="-30" width="160" height="30" rx="7" fill="#c9372f"/>
+    <rect x="-80" y="-4" width="160" height="6" fill="#000" opacity=".12"/>
+    <rect x="-11" y="-30" width="22" height="124" fill="url(#g-gold)"/>
+    <path d="M0 -30 C -16 -66, -62 -72, -58 -46 C -54 -30, -22 -30, 0 -30 Z" fill="none" stroke="url(#g-gold)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M0 -30 C 16 -66, 62 -72, 58 -46 C 54 -30, 22 -30, 0 -30 Z" fill="none" stroke="url(#g-gold)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M-4 -26 C -14 -10, -26 6, -34 14 M4 -26 C 14 -10, 26 6, 34 14" stroke="url(#g-gold)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="-30" r="10" fill="#d4ac55"/><circle cx="-3" cy="-33" r="3" fill="#f3dfa3"/>
+    <g transform="translate(36 30) rotate(-8)">
+      <path d="M0 0 l64 0 l0 30 l-64 0 l-12 -15 z" fill="#fbf6ea" stroke="#9c7426" stroke-width="1"/>
+      <circle cx="-3" cy="15" r="3" fill="#a61e24"/>
+      <text x="32" y="20" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#6f1016">To you</text>
+    </g>
+  </g>
+</svg>

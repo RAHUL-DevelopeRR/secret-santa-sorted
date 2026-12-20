@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 40" width="800" height="40" role="img" aria-label="Holly divider">
+  <line x1="40" y1="20" x2="350" y2="20" stroke="#d4ac55" stroke-width="1.5"/>
+  <line x1="450" y1="20" x2="760" y2="20" stroke="#d4ac55" stroke-width="1.5"/>
+  <path d="M400 20 c -14 -18 -40 -20 -50 -8 c 12 12 36 14 50 8 z" fill="#1f5a3d"/>
+  <path d="M400 20 c 14 -18 40 -20 50 -8 c -12 12 -36 14 -50 8 z" fill="#2f7a53"/>
+  <circle cx="394" cy="24" r="6" fill="#a61e24"/><circle cx="406" cy="24" r="6" fill="#c9372f"/><circle cx="400" cy="15" r="6" fill="#a61e24"/>
+  <circle cx="398" cy="13" r="2" fill="#fff" opacity=".5"/>
+</svg>

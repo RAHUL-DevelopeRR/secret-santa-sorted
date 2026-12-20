@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Amplify Hosting for the Secret Santa, Sorted web app (manual deployments).
+  The site is a static Vite build; it talks to the Amplify Gen 2 backend that
+  amplify_outputs.json points at. Deploy a build with
+  aws amplify create-deployment, upload the zip, then aws amplify start-deployment.
+
+Parameters:
+  AppName:
+    Type: String
+    Default: secret-santa-sorted
+  BranchName:
+    Type: String
+    Default: main
+
+Resources:
+  App:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: !Ref AppName
+      Description: Secret Santa for friends in different cities - WeMakeDevs Winter Hacks 2026
+      Platform: WEB
+      CustomHeaders: |
+        customHeaders:
+          - pattern: '**/*'
+            headers:
+              - key: Strict-Transport-Security
+                value: max-age=31536000; includeSubDomains
+              - key: X-Content-Type-Options
+                value: nosniff
+              - key: X-Frame-Options
+                value: DENY
+              - key: Referrer-Policy
+                value: strict-origin-when-cross-origin
+      CustomRules:
+        - Source: /<*>
+          Target: /index.html
+          Status: '404-200'
+      Tags:
+        - Key: project
+          Value: secret-santa-sorted
+
+  Branch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt App.AppId
+      BranchName: !Ref BranchName
+      Stage: PRODUCTION
+      EnableAutoBuild: false
+      Tags:
+        - Key: project
+          Value: secret-santa-sorted
+
+Outputs:
+  AppId:
+    Value: !GetAtt App.AppId
+  BranchName:
+    Value: !GetAtt Branch.BranchName
+  SiteUrl:
+    Value: !Sub 'https://${BranchName}.${App.DefaultDomain}'

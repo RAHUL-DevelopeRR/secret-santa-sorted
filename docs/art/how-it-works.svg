@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="How it works: create and invite, draw names, unwrap your person">
+  <defs>
+  <radialGradient id="h-coat" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#c9372f"/><stop offset=".6" stop-color="#a61e24"/><stop offset="1" stop-color="#6f1016"/></radialGradient>
+  <radialGradient id="h-face" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fbd8bd"/><stop offset="1" stop-color="#f5c7a4"/></radialGradient>
+  <linearGradient id="h-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa3"/><stop offset=".55" stop-color="#d4ac55"/><stop offset="1" stop-color="#9c7426"/></linearGradient>
+  <linearGradient id="h-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a53"/><stop offset="1" stop-color="#174a31"/></linearGradient>
+  <linearGradient id="h-redbox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9372f"/><stop offset=".6" stop-color="#a61e24"/><stop offset="1" stop-color="#6f1016"/></linearGradient></defs>
+  
+  <g transform="translate(0 0)">
+    <rect x="10" y="20" width="370" height="320" rx="20" fill="#fbf6ea" stroke="#d4ac55" stroke-opacity=".6"/>
+    <rect x="18" y="28" width="354" height="304" rx="15" fill="none" stroke="#d4ac55" stroke-opacity=".35"/>
+    <circle cx="58" cy="66" r="22" fill="#a61e24"/><text x="58" y="74" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#fbf6ea">1</text>
+    <g transform="translate(195 150)">
+    <rect x="-80" y="-48" width="160" height="96" rx="10" fill="#fffdf7" stroke="#9c7426" stroke-width="1.5"/>
+    <path d="M-80 -44 L0 12 L80 -44" fill="none" stroke="#9c7426" stroke-width="1.5"/>
+    <circle cx="0" cy="14" r="17" fill="#a61e24"/>
+    <path d="M0 3l2.6 7.2 7.6.2-6 4.7 2.2 7.3L0 18.2l-6.4 4.2 2.2-7.3-6-4.7 7.6-.2z" fill="#d4ac55"/>
+    <text x="0" y="74" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="5" fill="#6f1016">K7PQ2M</text></g>
+    <text x="195" y="262" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#23201b">Create and invite</text>
+    <text x="195" y="292" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6e6556">Set a budget and a date, then</text>
+    <text x="195" y="314" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6e6556">share a six-letter invite code.</text>
+  </g>
+  
+  <g transform="translate(405 0)">
+    <rect x="10" y="20" width="370" height="320" rx="20" fill="#fbf6ea" stroke="#d4ac55" stroke-opacity=".6"/>
+    <rect x="18" y="28" width="354" height="304" rx="15" fill="none" stroke="#d4ac55" stroke-opacity=".35"/>
+    <circle cx="58" cy="66" r="22" fill="#a61e24"/><text x="58" y="74" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#fbf6ea">2</text>
+    <g transform="translate(195 150)">
+    <circle cx="0.0" cy="-62.0" r="16" fill="#a61e24"/><circle cx="66.6" cy="-19.2" r="16" fill="#2f7a53"/><circle cx="41.1" cy="50.2" r="16" fill="#d4ac55"/><circle cx="-41.1" cy="50.2" r="16" fill="#c9372f"/><circle cx="-66.6" cy="-19.2" r="16" fill="#1f5a3d"/>
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#9c7426" stroke-width="2" stroke-dasharray="6 7"/>
+    <path d="M44 -52 l14 4 -4 14" fill="none" stroke="#9c7426" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M0 -14l4 9.5 10 .6-7.7 6.4 2.5 9.8L0 6.8l-8.8 5.5 2.5-9.8-7.7-6.4 10-.6z" fill="#d4ac55"/></g>
+    <text x="195" y="262" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#23201b">Draw names</text>
+    <text x="195" y="292" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6e6556">One tap. Nobody gets themselves,</text>
+    <text x="195" y="314" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6e6556">and avoided pairs stay apart.</text>
+  </g>
+  
+  <g transform="translate(810 0)">
+    <rect x="10" y="20" width="370" height="320" rx="20" fill="#fbf6ea" stroke="#d4ac55" stroke-opacity=".6"/>
+    <rect x="18" y="28" width="354" height="304" rx="15" fill="none" stroke="#d4ac55" stroke-opacity=".35"/>
+    <circle cx="58" cy="66" r="22" fill="#a61e24"/><text x="58" y="74" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#fbf6ea">3</text>
+    <g transform="translate(195 150)"><g transform="scale(.62) translate(0 -10)">
+  <g transform="translate(0 0) scale(1)">
+    <ellipse cx="0" cy="96" rx="86" ry="9" fill="#000" opacity=".25"/>
+    <rect x="-70" y="-6" width="140" height="100" rx="8" fill="url(#h-redbox)"/>
+    <rect x="-80" y="-30" width="160" height="30" rx="7" fill="#c9372f"/>
+    <rect x="-80" y="-4" width="160" height="6" fill="#000" opacity=".12"/>
+    <rect x="-11" y="-30" width="22" height="124" fill="url(#h-gold)"/>
+    <path d="M0 -30 C -16 -66, -62 -72, -58 -46 C -54 -30, -22 -30, 0 -30 Z" fill="none" stroke="url(#h-gold)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M0 -30 C 16 -66, 62 -72, 58 -46 C 54 -30, 22 -30, 0 -30 Z" fill="none" stroke="url(#h-gold)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M-4 -26 C -14 -10, -26 6, -34 14 M4 -26 C 14 -10, 26 6, 34 14" stroke="url(#h-gold)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="-30" r="10" fill="#d4ac55"/><circle cx="-3" cy="-33" r="3" fill="#f3dfa3"/>
+    <g transform="translate(36 30) rotate(-8)">
+      <path d="M0 0 l64 0 l0 30 l-64 0 l-12 -15 z" fill="#fbf6ea" stroke="#9c7426" stroke-width="1"/>
+      <circle cx="-3" cy="15" r="3" fill="#a61e24"/>
+      <text x="32" y="20" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#6f1016">Meera</text>
+    </g>
+  </g></g></g>
+    <text x="195" y="262" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#23201b">Unwrap your person</text>
+    <text x="195" y="292" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6e6556">Only you see who you got, with</text>
+    <text x="195" y="314" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6e6556">their city and sealed wishlist.</text>
+  </g>
+</svg>

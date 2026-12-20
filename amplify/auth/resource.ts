@@ -18,8 +18,8 @@ export const auth = defineAuth({
       },
       // Amplify generates the Cognito domain on the first deploy (amplify_outputs.json,
       // auth.oauth.domain). Google's redirect URI is https://<that domain>/oauth2/idpresponse
-      callbackUrls: ['http://localhost:5173/'],
-      logoutUrls: ['http://localhost:5173/'],
+      callbackUrls: ['http://localhost:5173/', 'https://main.d21o258qq6u3lo.amplifyapp.com/'],
+      logoutUrls: ['http://localhost:5173/', 'https://main.d21o258qq6u3lo.amplifyapp.com/'],
     },
   },
   // Nobody is in this group by default. It exists so the data tables have an
