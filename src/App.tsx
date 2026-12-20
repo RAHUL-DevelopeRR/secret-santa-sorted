@@ -384,7 +384,7 @@ function Home({ user }: { user: User }) {
               <a href={`#/g/${g.id}`}>
                 <span className="group-name">{g.name}</span>
                 <span className="muted">
-                  {g.memberCount} people · ₹{g.budget}
+                  {g.memberCount} {g.memberCount === 1 ? 'person' : 'people'} · ₹{g.budget}
                   {g.isOrganizer ? ' · you organise' : ''}
                 </span>
                 <span className={`chip ${g.status === 'DRAWN' ? 'chip-red' : ''}`}>{g.status === 'DRAWN' ? 'Drawn' : 'Open'}</span>

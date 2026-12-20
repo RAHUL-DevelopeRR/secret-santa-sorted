@@ -42,4 +42,4 @@ Secret Santa for friends and families spread across Indian cities, run over grou
 
 - Live app: https://main.d21o258qq6u3lo.amplifyapp.com
 - Repo: https://github.com/RAHUL-DevelopeRR/secret-santa-sorted
-- Demo video: <YouTube link>
+- Demo video: https://youtu.be/ph7-m-Xh4xQ

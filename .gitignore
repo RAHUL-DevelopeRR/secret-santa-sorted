@@ -6,3 +6,6 @@ amplifyconfiguration*
 dist
 .env*
 *.local
+
+# demo video working files
+video/
